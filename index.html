@@ -6,8 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Todo-List Valentino</title>
 
-    <!-- CSS External File -->
-    <link rel="stylesheet" href="css/style.css">
+    <!-- CSS External File
+    <link rel="stylesheet" href="css/style.css"> -->
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -15,10 +15,9 @@
    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
 </head>
 
-<body>
-   <body class="bg-gray-300 min-h-screen flex justify-center items-center">
+   <body class="min-h-screen flex items-center justify-center">
 
-    <main class="bg-white p-6 rounded-lg shadow-lg w-full max-w-3xl">
+    <main>
         
         <!-- Header -->
         <header class="mb-4 text-center">
@@ -26,7 +25,7 @@
         </header>
 
     <!-- Main Content Section -->
-    <main>
+    <main class="bg-gray-300 p-25 rounded-lg ">
         <!-- Form Section -->
         <section class="mb-4">
             <form class="flex gap-2">
@@ -52,7 +51,14 @@
                 Clear All</button>
 
             <!-- Filter Options -->
-            <button class="flex items-center gap-2 border rounded p-2 bg-blue-500 text-white">Filter <span class="material-symbols-outlined">filter_list</span></button>
+            <div class="flex items-center gap-2 border rounded p-2 bg-blue-500 text-white"><span class="material-symbols-outlined">filter_list</span>Filter 
+            <select id="filterSelect" onchange="filterTodo()" class="border rounded bg-blue-500 text-white">
+            <option value="all">All</option>
+            <option value="today">Hari Ini</option>
+            <option value="upcoming">Yang Akan Datang</option>
+            <option value="overdue">Telat</option>
+            </select>
+            </div>
         </section>
 
         <!-- Todo List Section -->
@@ -65,8 +71,8 @@
             <thead>
                 <tr>
                     <th class="border p-2">Todo Item</th>
-                    <th class="border p-2">Due Date</th>
-                    <th class="border p-2">Actions</th>
+                    <th class="border p-2">Tenggat Waktu</th>
+                    <th class="border p-2">Aksi</th>
                 </tr>
             </thead>
             <tbody id="todo-list">
@@ -80,36 +86,45 @@
 
         </section>
     </main>
+<!-- MODAL OVERLAY -->
+<div
+  id="edit-section"
+  class="fixed inset-0 bg-black/50 flex items-center justify-center hidden z-50"
+>
+  <!-- MODAL BOX -->
+  <div class="bg-white p-6 rounded-lg w-full max-w-md shadow-lg">
+    <h3 class="font-bold mb-4 text-xl">Edit Todo</h3>
 
-    <div id="edit-section" class="hidden mt-4">
-    <h3 class="font-bold mb-2">Edit Todo</h3>
-
-    <input 
-        type="text"
-        id="edit-todo-input"
-        class="border p-2 w-full mb-2"
+    <input
+      type="text"
+      id="edit-todo-input"
+      class="border p-2 w-full mb-3 rounded"
     >
 
-    <input 
-        type="date"
-        id="edit-todo-date"
-        class="border p-2 w-full mb-2"
+    <input
+      type="date"
+      id="edit-todo-date"
+      class="border p-2 w-full mb-4 rounded"
     >
 
-    <button 
-        onclick="updateTodo()"
-        class="bg-blue-500 text-white px-4 py-2 rounded"
-    >
-        Update
-    </button>
-
-    <button 
+    <div class="flex justify-end gap-2">
+      <button
         onclick="cancelEdit()"
         class="bg-gray-400 text-white px-4 py-2 rounded"
-    >
+      >
         Cancel
-    </button>
+      </button>
+
+      <button
+        onclick="updateTodo()"
+        class="bg-blue-500 text-white px-4 py-2 rounded"
+      >
+        Update
+      </button>
+    </div>
+  </div>
 </div>
+
 
     <!-- Footer Section -->
     <footer>

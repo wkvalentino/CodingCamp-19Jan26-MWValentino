@@ -1,6 +1,6 @@
 // Temporary storage for todo items
 let todos = [];
-
+let filteredTodos = [];
 let editIndex = null;
 
 
@@ -10,7 +10,7 @@ function addTodo() {
     const todoDate = document.getElementById('todo-date').value;
 
     if (todoInput === '' || todoDate === '') {
-        alert('Please enter both a todo item and a due date.');
+        alert('Masukkan item tugas dan tanggal jatuh tempo terlebih dahulu');
     } else {
         const newTodo = {
             todo: todoInput,
@@ -30,11 +30,10 @@ function addTodo() {
 
 // Function to render the todo list
 // Render table body ONLY
-function renderTodos() {
+function renderTodos(data = todos) {
     const todoList = document.getElementById('todo-list');
 
-    // Jika kosong
-    if (todos.length === 0) {
+    if (data.length === 0) {
         todoList.innerHTML = `
             <tr>
                 <td colspan="3" class="border p-2 text-center">
@@ -45,26 +44,21 @@ function renderTodos() {
         return;
     }
 
-    // Reset body
     todoList.innerHTML = '';
 
-    todos.forEach((todo, index) => {
+    data.forEach((todo, index) => {
         todoList.innerHTML += `
             <tr>
                 <td class="border p-2">${todo.todo}</td>
                 <td class="border p-2">${todo.date}</td>
                 <td class="border p-2">
-                      <!-- Delete -->
-                    <button 
-                        type="button"
+                    <button
                         class="border rounded p-2 bg-red-500 text-white"
                         onclick="deleteTodo(${index})">
                         <span class="material-symbols-outlined">delete</span>
                     </button>
 
-                    <!-- Edit -->
-                    <button 
-                        type="button"
+                    <button
                         class="border rounded p-2 bg-green-500 text-white"
                         onclick="editTodo(${index})">
                         <span class="material-symbols-outlined">edit</span>
@@ -124,6 +118,27 @@ function cancelEdit() {
 
 
 // Function to filter todo items (not implemented yet)
-function filterTodo() {
+    function filterTodo() {
+    const filter = document.getElementById('filterSelect').value;
+    const today = new Date().toISOString().split('T')[0];
 
- }
+    let result = [];
+
+    if (filter === 'all') {
+        result = todos;
+    }
+
+    if (filter === 'today') {
+        result = todos.filter(todo => todo.date === today);
+    }
+
+    if (filter === 'upcoming') {
+        result = todos.filter(todo => todo.date > today);
+    }
+
+    if (filter === 'overdue') {
+        result = todos.filter(todo => todo.date < today);
+    }
+
+    renderTodos(result);
+}
