@@ -15,7 +15,7 @@
    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
 </head>
 
-   <body class="min-h-screen flex items-center justify-center">
+   <body class="bg-indigo-100 flex items-center justify-center">
 
     <main>
         
@@ -25,7 +25,7 @@
         </header>
 
     <!-- Main Content Section -->
-    <main class="bg-gray-300 p-25 rounded-lg ">
+    <main class="bg-gray-100 p-25 rounded-3xl shadow-lg w-full max-w-2xl">
         <!-- Form Section -->
         <section class="mb-4">
             <form class="flex gap-2">
@@ -36,7 +36,7 @@
                 <input class="border p-2 rounded" type="date" id="todo-date" placeholder="Enter due date">
 
                  <button
-                type="button" onclick="addTodo()"  class="flex items-center gap-1 bg-green-500 text-white px-4 py-2 rounded">
+                type="button" onclick="addTodo()"  class="text-gray-900 flex items-center gap-1 bg-green-500 text-white px-4 py-2 rounded">
                 <span class="material-symbols-outlined">add</span>
                 Add
                 </button>
@@ -47,12 +47,12 @@
         <!-- Action Section -->
         <section class="flex pt-2 justify-between">
             <!-- Clear All Button -->
-            <button class="flex items-center gap-1 border rounded p-2 bg-red-500 text-white" onclick="deleteAllTodo()"><span class="material-symbols-outlined">delete</span> 
+            <button class="border border-red-500 text-red-500 hover:bg-red-500 hover:text-white px-4 py-2 rounded-lg flex" onclick="deleteAllTodo()"><span class="material-symbols-outlined">delete</span> 
                 Clear All</button>
 
             <!-- Filter Options -->
-            <div class="flex items-center gap-2 border rounded p-2 bg-blue-500 text-white"><span class="material-symbols-outlined">filter_list</span>Filter 
-            <select id="filterSelect" onchange="filterTodo()" class="border rounded bg-blue-500 text-white">
+            <div class="text-gray-900 flex items-center gap-2 border rounded p-2 bg-indigo-700 text-white"><span class="material-symbols-outlined">filter_list</span>Filter 
+            <select id="filterSelect" onchange="filterTodo()" class="border border-gray-500 rounded bg-indigo-700 text-white hover:bg-indigo-800 px-2 py-1 hover:border-gray-700">
             <option value="all">All</option>
             <option value="today">Hari Ini</option>
             <option value="upcoming">Yang Akan Datang</option>
@@ -128,7 +128,7 @@
 
     <!-- Footer Section -->
     <footer>
-        <p class="text-center pt-4">© 2026 Todo-List Valentino</p>
+        <p class="text-center text-sm pt-4 text-gray-500">© 2026 Todo-List Valentino</p>
     </footer>
 
     <!-- Javascript File -->
