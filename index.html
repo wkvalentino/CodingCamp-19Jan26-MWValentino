@@ -1,23 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Todo-List Valentino</title>
+
+    <!-- CSS External File -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
 </head>
+
 <body>
-    <!-- Header Section -->
-    <header></header>
+   <body class="bg-gray-300 min-h-screen flex justify-center items-center">
+
+    <main class="bg-white p-6 rounded-lg shadow-lg w-full max-w-3xl">
+        
+        <!-- Header -->
+        <header class="mb-4 text-center">
+            <h1 class="text-2xl font-bold">Todo-List Valentino</h1>
+        </header>
 
     <!-- Main Content Section -->
-    <main></main>
-    
+    <main>
+        <!-- Form Section -->
+        <section class="mb-4">
+            <form class="flex gap-2">
+                <!-- Todo Input -->
+                <input class="border p-2 rounded" type="text" id="todo-input" placeholder="Enter a new todo item">
+
+                <!-- Date Input -->
+                <input class="border p-2 rounded" type="date" id="todo-date" placeholder="Enter due date">
+
+                 <button
+                type="button" onclick="addTodo()"  class="flex items-center gap-1 bg-green-500 text-white px-4 py-2 rounded">
+                <span class="material-symbols-outlined">add</span>
+                Add
+                </button>
+                
+            </form>
+        </section>
+
+        <!-- Action Section -->
+        <section class="flex pt-2 justify-between">
+            <!-- Clear All Button -->
+            <button class="flex items-center gap-1 border rounded p-2 bg-red-500 text-white" onclick="deleteAllTodo()"><span class="material-symbols-outlined">delete</span> 
+                Clear All</button>
+
+            <!-- Filter Options -->
+            <button class="flex items-center gap-2 border rounded p-2 bg-blue-500 text-white">Filter <span class="material-symbols-outlined">filter_list</span></button>
+        </section>
+
+        <!-- Todo List Section -->
+        <section class="pt-2">
+            <header>
+                <h1 class="text-center text-2xl font-semibold">List of Todos</h1>
+            </header>
+
+            <table class="table-auto w-full mb-4">
+            <thead>
+                <tr>
+                    <th class="border p-2">Todo Item</th>
+                    <th class="border p-2">Due Date</th>
+                    <th class="border p-2">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="todo-list">
+                <tr>
+                    <td colspan="3" class="border p-2 text-center">
+                        No todos available
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        </section>
+    </main>
+
+    <div id="edit-section" class="hidden mt-4">
+    <h3 class="font-bold mb-2">Edit Todo</h3>
+
+    <input 
+        type="text"
+        id="edit-todo-input"
+        class="border p-2 w-full mb-2"
+    >
+
+    <input 
+        type="date"
+        id="edit-todo-date"
+        class="border p-2 w-full mb-2"
+    >
+
+    <button 
+        onclick="updateTodo()"
+        class="bg-blue-500 text-white px-4 py-2 rounded"
+    >
+        Update
+    </button>
+
+    <button 
+        onclick="cancelEdit()"
+        class="bg-gray-400 text-white px-4 py-2 rounded"
+    >
+        Cancel
+    </button>
+</div>
+
     <!-- Footer Section -->
-    <footer></footer>
+    <footer>
+        <p class="text-center pt-4">© 2026 Todo-List Valentino</p>
+    </footer>
 
-
-    
     <!-- Javascript File -->
-     <script src="js/script.js"></script>
+    <script src="js/script.js"></script>
 </body>
+
 </html>
